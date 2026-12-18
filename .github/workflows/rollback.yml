@@ -20,15 +20,19 @@ jobs:
 
     steps:
     - name: Check confirmation
+      env:
+        ARE_YOU_SURE: ${{ github.event.inputs.areYouSure }}
       run: |
-        test "yes" == "${{ github.event.inputs.areYouSure }}"
+        test "yes" = "$ARE_YOU_SURE"
     - uses: actions/checkout@v4
       with:
         ref: gh-pages
         fetch-depth: 10
     - name: Reset gh-pages history
+      env:
+        TARGET_REF: ${{ github.event.inputs.targetRef }}
       run: |
-        git reset --hard ${{ github.event.inputs.targetRef }}
+        git reset --hard "$TARGET_REF" --
         git push -f
     - name: Update URL mapping on W3C site
       uses: fjogeleit/http-request-action@v1
